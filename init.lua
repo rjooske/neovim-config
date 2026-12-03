@@ -62,10 +62,7 @@ vim.pack.add({
   "https://github.com/ellisonleao/gruvbox.nvim",
 
   -- Bling
-  {
-    src = "https://github.com/nvim-treesitter/nvim-treesitter",
-    version = "main",
-  },
+  "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/SmiteshP/nvim-navic",
   "https://github.com/stevearc/dressing.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
