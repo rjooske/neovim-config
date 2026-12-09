@@ -173,6 +173,9 @@ vim.lsp.config("ts_ls", {
     twoslash_queries.attach(client, bufnr)
   end,
 })
+local metals_markers = vim.deepcopy(vim.lsp.config.metals.root_markers)
+table.insert(metals_markers, 1, "build.mill")
+vim.lsp.config("metals", { root_markers = metals_markers })
 vim.lsp.config("rust_analyzer", {
   settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
 })
