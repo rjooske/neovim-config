@@ -67,6 +67,29 @@ M.keymaps = {
 
   {
     mode = "n",
+    lhs = "Q",
+    rhs = function()
+      local reg = vim.fn.reg_recorded()
+      return reg == "" and "" or ("@" .. reg)
+    end,
+    desc = "Replay last recorded register",
+    expr = true,
+  },
+  {
+    mode = "x",
+    lhs = "Q",
+    rhs = function()
+      if vim.fn.mode() == "V" then
+        return ":normal! @" .. vim.fn.reg_recorded() .. "<CR>"
+      end
+      return "Q"
+    end,
+    desc = "Replay last recorded register on each selected line",
+    expr = true,
+  },
+
+  {
+    mode = "n",
     lhs = "<Leader>w",
     rhs = "<Cmd>w<CR>",
     desc = "Save",
