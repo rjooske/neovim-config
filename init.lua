@@ -12,7 +12,15 @@ vim.api.nvim_create_autocmd("PackChanged", {
   callback = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
     if name == "telescope-fzf-native.nvim" and kind ~= "delete" then
-      vim.system({ "make" }, { cwd = ev.data.path }):wait()
+      local ok, result = pcall(function()
+        return vim.system({ "make" }, { cwd = ev.data.path }):wait()
+      end)
+      if not ok or result.code ~= 0 then
+        vim.notify(
+          "Failed to build " .. name .. ":\n" .. (ok and result.stderr or result),
+          vim.log.levels.ERROR
+        )
+      end
     elseif name == "nvim-treesitter" and kind == "update" then
       if not ev.data.active then
         vim.cmd.packadd("nvim-treesitter")
@@ -389,7 +397,10 @@ telescope.setup({
     },
   },
 })
-telescope.load_extension("fzf")
+local fzf_ok, fzf_err = pcall(telescope.load_extension, "fzf")
+if not fzf_ok then
+  vim.notify(fzf_err, vim.log.levels.WARN)
+end
 
 require("gitsigns").setup({ update_debounce = 1000 })
 
