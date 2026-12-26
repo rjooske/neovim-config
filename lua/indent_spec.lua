@@ -4,14 +4,14 @@ describe("detect tab:", function()
   it("not indented with tabs", function()
     local tests = { "", "\t", "hi", "  foo", "  \tbar", "123\t", "タ\tブ" }
     for _, test in ipairs(tests) do
-      assert.equals(sut.detect_tab(test), false)
+      assert.equal(sut.detect_tab(test), false)
     end
   end)
 
   it("indented with tabs", function()
     local tests = { "\tabc", "\t\tTEST", "\t  987", "\tあいうえお" }
     for _, test in ipairs(tests) do
-      assert.equals(sut.detect_tab(test), true)
+      assert.equal(sut.detect_tab(test), true)
     end
   end)
 end)
@@ -20,7 +20,7 @@ describe("detect spaces:", function()
   it("not indented with 2 or 4 spaces", function()
     local tests = { "", "  ", "    ", "fn", "\t  asdf", " 空白", "   three" }
     for _, test in ipairs(tests) do
-      assert.equals(sut.detect_spaces(test, { 4, 2 }), nil)
+      assert.equal(sut.detect_spaces(test, { 4, 2 }), nil)
     end
   end)
 
@@ -32,7 +32,7 @@ describe("detect spaces:", function()
       { line = "    🤔", want = 4 },
     }
     for _, test in ipairs(tests) do
-      assert.equals(sut.detect_spaces(test.line, { 4, 2 }), test.want)
+      assert.equal(sut.detect_spaces(test.line, { 4, 2 }), test.want)
     end
   end)
 end)
@@ -50,7 +50,7 @@ describe("detect indents:", function()
       },
     }
     for _, test in ipairs(tests) do
-      assert.equals(sut.detect_tab_or_spaces(test.line, test.config), nil)
+      assert.equal(sut.detect_tab_or_spaces(test.line, test.config), nil)
     end
   end)
 
@@ -150,7 +150,7 @@ describe("find indents in buffers:", function()
       },
     }
     for _, test in ipairs(tests) do
-      assert.equals(
+      assert.equal(
         sut.find_first_indent(ipairs_without_indices(test.lines), test.config),
         nil
       )

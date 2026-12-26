@@ -451,6 +451,11 @@ local function as_jump(f)
   end
 end
 
+---@param bufnr integer
+local function open_diagnostic_float(_, bufnr)
+  vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+end
+
 ---@type Keymap[]
 M.lsp_keymaps = {
   {
@@ -472,7 +477,7 @@ M.lsp_keymaps = {
     rhs = function()
       vim.diagnostic.jump({
         count = -1,
-        float = true,
+        on_jump = open_diagnostic_float,
       })
     end,
     desc = "Previous diagnostic",
@@ -483,7 +488,7 @@ M.lsp_keymaps = {
     rhs = function()
       vim.diagnostic.jump({
         count = 1,
-        float = true,
+        on_jump = open_diagnostic_float,
       })
     end,
     desc = "Next diagnostic",
@@ -494,7 +499,7 @@ M.lsp_keymaps = {
     rhs = function()
       vim.diagnostic.jump({
         count = -1,
-        float = true,
+        on_jump = open_diagnostic_float,
         severity = vim.diagnostic.severity.ERROR,
       })
     end,
@@ -506,7 +511,7 @@ M.lsp_keymaps = {
     rhs = function()
       vim.diagnostic.jump({
         count = 1,
-        float = true,
+        on_jump = open_diagnostic_float,
         severity = vim.diagnostic.severity.ERROR,
       })
     end,

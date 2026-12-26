@@ -10,12 +10,6 @@ local select_prev =
 local select_next =
   cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select })
 
--- Grabs words from all the open buffers
-local source_all_buffers = {
-  name = "buffer",
-  option = { get_bufnrs = vim.api.nvim_list_bufs },
-}
-
 ---@param s string
 ---@param max_len integer
 ---@return string

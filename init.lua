@@ -173,7 +173,7 @@ vim.lsp.config("ts_ls", {
     twoslash_queries.attach(client, bufnr)
   end,
 })
-local metals_markers = vim.deepcopy(vim.lsp.config.metals.root_markers)
+local metals_markers = vim.deepcopy(vim.lsp.config.metals.root_markers or {})
 table.insert(metals_markers, 1, "build.mill")
 vim.lsp.config("metals", { root_markers = metals_markers })
 vim.lsp.config("rust_analyzer", {
@@ -210,7 +210,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         v.mode,
         v.lhs,
         v.rhs,
-        { silent = true, desc = v.desc, expr = v.expr, buffer = args.buf }
+        { silent = true, desc = v.desc, expr = v.expr, buf = args.buf }
       )
     end
 
@@ -242,8 +242,10 @@ vim.api.nvim_create_user_command("JdtUpdateConfig", function()
     return
   end
   for _, client in ipairs(clients) do
+    -- jdtls extension, so not among the method names Neovim's types allow.
+    ---@diagnostic disable-next-line: param-type-mismatch
     client:notify("java/projectConfigurationUpdate", {
-      uri = vim.uri_from_fname(client.root_dir),
+      uri = vim.uri.from_fname(client.root_dir),
     })
   end
 end, {})
@@ -532,8 +534,8 @@ vim.api.nvim_create_user_command("Rename", function(event)
 
   local old_path_abs = vim.fn.fnamemodify(old_path, ":p")
   local new_path_abs = vim.fn.fnamemodify(new_path, ":p")
-  local old_uri = vim.uri_from_fname(old_path_abs)
-  local new_uri = vim.uri_from_fname(new_path_abs)
+  local old_uri = vim.uri.from_fname(old_path_abs)
+  local new_uri = vim.uri.from_fname(new_path_abs)
 
   local clients = vim.lsp.get_clients({ bufnr = 0 })
   for _, client in ipairs(clients) do
@@ -594,13 +596,13 @@ local function run_in_runner_terminal(cmd)
 
   if bufnr == -1 then
     vim.cmd("botright split")
-    vim.api.nvim_win_set_height(0, runner_window_height)
+    vim.api.nvim_win_resize(0, -1, runner_window_height, {})
     vim.cmd.terminal()
     bufnr = vim.api.nvim_get_current_buf()
     vim.api.nvim_buf_set_name(bufnr, "runner")
   elseif vim.fn.bufwinid(bufnr) == -1 then
     vim.cmd("botright split")
-    vim.api.nvim_win_set_height(0, runner_window_height)
+    vim.api.nvim_win_resize(0, -1, runner_window_height, {})
     vim.api.nvim_win_set_buf(0, bufnr)
   end
 
@@ -725,7 +727,7 @@ local function set_claude_scroll_keymaps(bufnr)
         math.ceil(vim.api.nvim_win_get_height(win) / 2),
         spec.lines(win)
       )
-    end, { buffer = bufnr, desc = "Scroll Claude Code" })
+    end, { buf = bufnr, desc = "Scroll Claude Code" })
   end
 end
 
