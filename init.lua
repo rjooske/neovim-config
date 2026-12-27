@@ -17,7 +17,10 @@ vim.api.nvim_create_autocmd("PackChanged", {
       end)
       if not ok or result.code ~= 0 then
         vim.notify(
-          "Failed to build " .. name .. ":\n" .. (ok and result.stderr or result),
+          "Failed to build "
+            .. name
+            .. ":\n"
+            .. (ok and result.stderr or result),
           vim.log.levels.ERROR
         )
       end
