@@ -211,6 +211,7 @@ vim.lsp.enable({
   "kotlin_language_server",
   "metals",
   "tinymist",
+  "ansiblels",
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -334,6 +335,8 @@ null_ls.setup({
     null_ls.builtins.formatting.scalafmt,
 
     null_ls.builtins.formatting.typstyle,
+
+    null_ls.builtins.diagnostics.ansiblelint,
   }),
 })
 
