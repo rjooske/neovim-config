@@ -207,7 +207,7 @@ vim.lsp.enable({
   "ocamllsp",
   "rust_analyzer",
   "texlab",
-  "taplo",
+  "tombi",
   "kotlin_language_server",
   "metals",
   "tinymist",
