@@ -111,6 +111,7 @@ vim.o.shiftwidth = 4
 vim.opt.formatoptions:append("mB")
 
 vim.o.mousescroll = "ver:1,hor:1"
+vim.env.LESS = "-FR --mouse --wheel-lines=1"
 vim.o.backupcopy = "yes"
 
 vim.g.netrw_banner = 0
