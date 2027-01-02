@@ -138,7 +138,13 @@ M.keymaps = {
     desc = "`y` with `+` register",
   },
   {
-    mode = { "n", "x" },
+    mode = "n",
+    lhs = "<Leader>Y",
+    rhs = '"+y$',
+    desc = "`Y` with `+` register",
+  },
+  {
+    mode = "x",
     lhs = "<Leader>Y",
     rhs = '"+Y',
     desc = "`Y` with `+` register",
